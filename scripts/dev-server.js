@@ -1,10 +1,10 @@
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
-const { buildEnvConfigJs } = require("./scripts/sync-env");
+const { buildEnvConfigJs } = require("./sync-env");
 
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT_DIR = __dirname;
+const ROOT_DIR = path.resolve(__dirname, "..");
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -16,8 +16,12 @@ const MIME_TYPES = {
   ".ico": "image/x-icon",
 };
 
-// 시작 시 로컬 파일 실행(file://)을 위한 env-config.js도 최신화
-fs.writeFileSync(path.join(ROOT_DIR, "env-config.js"), buildEnvConfigJs(), "utf8");
+// 로컬 개발 환경에서 파일 직접 열기(file://)용 env-config.js 동기화
+try {
+  fs.writeFileSync(path.join(ROOT_DIR, "env-config.js"), buildEnvConfigJs(), "utf8");
+} catch {
+  // 읽기 전용 환경에서는 건너뜀
+}
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);

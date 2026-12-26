@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node server.js",
+    "dev": "node scripts/dev-server.js",
     "sync-env": "node scripts/sync-env.js",
     "build": "node scripts/sync-env.js --build"
   }
