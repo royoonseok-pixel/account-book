@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>나의 AI 가계부</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 상단 애플 스타일 글래스 헤더 -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="nav-label">Personal Finance</span>
+      </div>
+      <div id="db-status" class="db-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="db-status-text">Supabase 연결 중...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- 상단 제목 영역 -->
+    <section class="hero-header" aria-labelledby="app-title">
+      <h1 id="app-title" class="hero-title">나의 AI 가계부</h1>
+      <p class="hero-subtitle">오늘의 지출을 심플하고 스마트하게 기록하세요.</p>
+    </section>
+
+    <!-- 중앙 지출 내역 입력 카드 -->
+    <section class="card input-card" aria-label="지출 내역 입력">
+      <form id="expense-form" novalidate>
+        <div class="form-group">
+          <label for="expense-date" class="form-label">날짜</label>
+          <div class="input-wrapper">
+            <input
+              type="date"
+              id="expense-date"
+              name="date"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="expense-amount" class="form-label">금액</label>
+          <div class="input-wrapper amount-wrapper">
+            <span class="currency-prefix" aria-hidden="true">₩</span>
+            <input
+              type="text"
+              inputmode="numeric"
+              id="expense-amount"
+              name="amount"
+              class="form-input amount-input"
+              placeholder="0"
+              autocomplete="off"
+              required
+            />
+            <span class="currency-suffix" aria-hidden="true">원</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="expense-description" class="form-label">내용</label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="expense-description"
+              name="description"
+              class="form-input"
+              placeholder="예: 점심 식사, 커피, 교통비"
+              maxlength="80"
+              autocomplete="off"
+              required
+            />
+          </div>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="save-button" class="primary-button">
+          <span>저장하기</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 저장된 지출 내역 영역 -->
+    <section id="ledger-section" class="ledger-section" aria-label="최근 지출 내역">
+      <div class="ledger-header">
+        <div>
+          <h2 class="ledger-title">기록된 지출</h2>
+          <p id="ledger-count" class="ledger-count">총 0건</p>
+        </div>
+        <div class="ledger-total-box">
+          <span class="ledger-total-label">합계</span>
+          <strong id="ledger-total" class="ledger-total-amount">₩0</strong>
+        </div>
+      </div>
+
+      <div id="empty-state" class="card empty-card">
+        <p class="empty-text">아직 저장된 지출 내역이 없습니다.</p>
+      </div>
+
+      <ul id="expense-list" class="expense-list" hidden></ul>
+    </section>
+  </main>
+
+  <!-- 저장 완료 토스트 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="toast-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="9" fill="currentColor" fill-opacity="0.2" />
+      <path d="M6.2 10.3L8.7 12.8L13.8 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span id="toast-message">지출 내역이 저장되었습니다.</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="env-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

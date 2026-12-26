@@ -1,0 +1,722 @@
+/* Minimalist Notion & Apple Inspired Design System */
+:root {
+  /* 미니멀 무채색 배경 & 표면 계층 (테두리/진한 그림자 대신 미묘한 명도 차이로 구분) */
+  --bg-page: #f7f7f8;
+  --surface-card: #ffffff;
+  --surface-field: #f3f3f5;
+  --surface-field-hover: #ececef;
+  --surface-field-focus: #e8e8ec;
+
+  /* 타이포그래피 계층 */
+  --text-primary: #191919;
+  --text-secondary: #6b6b70;
+  --text-tertiary: #9b9ba1;
+
+  /* 단일 강조 색상 (Apple Blue 단 하나만 사용) */
+  --accent: #0071e3;
+  --accent-hover: #005ec2;
+  --accent-active: #004fa3;
+  --accent-soft: rgba(0, 113, 227, 0.08);
+
+  /* 폰트 패밀리: 본문 및 숫자 전용 타이포그래피 */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  --font-numeric: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+
+  /* 둥근 모서리 & 모션 */
+  --radius-card: 20px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --ease-minimal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+/* 상단 미니멀 헤더 — 불필요한 하단 테두리 제거, 여백으로만 구분 */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 56px;
+  background: rgba(247, 247, 248, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.top-nav-inner {
+  max-width: 600px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+}
+
+.nav-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+.db-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-card);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-tertiary);
+  transition: background-color 0.25s ease;
+}
+
+.db-status.connected .status-dot {
+  background-color: var(--accent);
+}
+
+.db-status.error {
+  color: var(--text-primary);
+}
+
+.db-status.error .status-dot {
+  background-color: var(--text-primary);
+}
+
+/* 메인 컨테이너 — 넉넉한 여백과 공간감 */
+.page-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 56px 28px calc(120px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* 타이포그래피 중심 상단 헤더 */
+.hero-header {
+  margin-bottom: 48px;
+  text-align: left;
+  padding: 0 4px;
+}
+
+.hero-title {
+  font-size: clamp(32px, 4.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: -0.015em;
+}
+
+/* 공통 서피스 카드 — 테두리와 그림자 없이 배경색 차이로만 구분 */
+.card {
+  width: 100%;
+  background-color: var(--surface-card);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-card);
+}
+
+.input-card {
+  padding: 40px;
+}
+
+/* 입력 폼 — 여유로운 간격 */
+#expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* 테두리 없는 플랫 입력창 */
+.form-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--surface-field);
+  border: none;
+  box-shadow: none;
+  border-radius: var(--radius-input);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.18s var(--ease-minimal);
+}
+
+input[type="date"].form-input {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  line-height: 54px;
+}
+
+.form-input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.form-input:hover {
+  background-color: var(--surface-field-hover);
+}
+
+.form-input:focus {
+  background-color: var(--surface-field-focus);
+}
+
+/* 금액 입력창 — 숫자 전용 타이포그래피로 크고 명확하게 */
+.amount-wrapper .currency-prefix {
+  position: absolute;
+  left: 18px;
+  font-family: var(--font-numeric);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.amount-wrapper .currency-suffix {
+  position: absolute;
+  right: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  pointer-events: none;
+}
+
+.amount-input {
+  height: 60px;
+  padding-left: 42px;
+  padding-right: 42px;
+  font-family: var(--font-numeric);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 안내/오류 메시지 — 추가 색상 없이 절제된 표현 */
+.form-error {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: -8px;
+}
+
+/* 플랫하고 심플한 버튼 — 그림자 제거, hover 시 살짝 어두워짐 */
+.primary-button {
+  margin-top: 8px;
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: var(--radius-input);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.primary-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.primary-button:active {
+  background-color: var(--accent-active);
+}
+
+.primary-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 기록된 지출 섹션 — 여백으로 시원하게 분리 */
+.ledger-section {
+  width: 100%;
+  margin-top: 64px;
+}
+
+.ledger-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.ledger-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.ledger-count {
+  font-size: 13.5px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-total-box {
+  text-align: right;
+}
+
+.ledger-total-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  margin-bottom: 2px;
+}
+
+.ledger-total-amount {
+  display: block;
+  font-family: var(--font-numeric);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.empty-card {
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 15px;
+  color: var(--text-tertiary);
+}
+
+/* 지출 카드 리스트 — 테두리·그림자 없이 깨끗한 여백과 배경 대비 */
+.expense-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expense-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background-color: var(--surface-card);
+  border: none;
+  box-shadow: none;
+  border-radius: 16px;
+  transition: background-color 0.16s ease;
+}
+
+.expense-item:hover {
+  background-color: #fcfcfd;
+}
+
+.expense-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.expense-desc {
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expense-date {
+  font-family: var(--font-numeric);
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.expense-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* 카드 내 지출 금액 — 숫자 폰트로 크고 또렷하게 */
+.expense-amount {
+  font-family: var(--font-numeric);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.delete-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover {
+  background-color: var(--surface-field);
+  color: var(--text-primary);
+}
+
+/* 미니멀 플랫 토스트 알림 */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 100;
+  transition:
+    opacity 0.22s var(--ease-minimal),
+    transform 0.22s var(--ease-minimal);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* 태블릿 및 중소형 화면 자동 폭 조절 */
+@media (max-width: 768px) {
+  .top-nav-inner,
+  .page-container {
+    max-width: 100%;
+  }
+}
+
+/* 모바일 반응형: 더 큰 글씨, 큼직한 플랫 버튼, 넓은 간격과 여유로운 공간감 */
+@media (max-width: 640px) {
+  .top-nav {
+    height: calc(56px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .top-nav-inner {
+    padding: 0 20px;
+  }
+
+  .nav-label {
+    font-size: 14px;
+  }
+
+  .db-status {
+    font-size: 12.5px;
+    padding: 6px 12px;
+  }
+
+  .page-container {
+    padding: 36px 20px calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero-header {
+    margin-bottom: 36px;
+  }
+
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .hero-subtitle {
+    margin-top: 10px;
+    font-size: 17px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .input-card {
+    padding: 32px 22px;
+    border-radius: 20px;
+  }
+
+  /* 모바일 입력창 간격 확대 */
+  #expense-form {
+    gap: 32px;
+  }
+
+  .form-group {
+    gap: 12px;
+  }
+
+  .form-label {
+    font-size: 16px;
+  }
+
+  .form-input {
+    height: 60px;
+    padding: 0 18px;
+    font-size: 19px;
+    border-radius: 14px;
+  }
+
+  input[type="date"].form-input {
+    line-height: 60px;
+  }
+
+  .amount-wrapper .currency-prefix {
+    left: 18px;
+    font-size: 22px;
+  }
+
+  .amount-wrapper .currency-suffix {
+    right: 18px;
+    font-size: 17px;
+  }
+
+  .amount-input {
+    height: 66px;
+    padding-left: 46px;
+    padding-right: 46px;
+    font-size: 26px;
+  }
+
+  .form-error {
+    font-size: 15px;
+    margin-top: -10px;
+  }
+
+  /* 손가락으로 누르기 쉬운 플랫 대형 버튼 */
+  .primary-button {
+    margin-top: 8px;
+    height: 62px;
+    border-radius: 14px;
+    font-size: 19px;
+  }
+
+  .ledger-section {
+    margin-top: 52px;
+  }
+
+  .ledger-header {
+    margin-bottom: 20px;
+  }
+
+  .ledger-title {
+    font-size: 21px;
+  }
+
+  .ledger-count {
+    font-size: 15px;
+  }
+
+  .ledger-total-label {
+    font-size: 13.5px;
+  }
+
+  .ledger-total-amount {
+    font-size: 32px;
+  }
+
+  .empty-card {
+    padding: 48px 20px;
+  }
+
+  .empty-text {
+    font-size: 17px;
+  }
+
+  .expense-list {
+    gap: 14px;
+  }
+
+  .expense-item {
+    padding: 22px 20px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+
+  .expense-desc {
+    font-size: 18px;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .expense-date {
+    font-size: 15px;
+  }
+
+  .expense-amount {
+    font-size: 22px;
+  }
+
+  .delete-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    font-size: 22px;
+    background-color: var(--surface-field);
+  }
+
+  .toast {
+    width: calc(100% - 40px);
+    max-width: 400px;
+    justify-content: center;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 15px 22px;
+    font-size: 16px;
+  }
+}
+
+/* 초소형 모바일 화면(360px 이하) — 테두리 없이 여백만으로 줄바꿈 정리 */
+@media (max-width: 360px) {
+  .page-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .input-card {
+    padding: 26px 18px;
+  }
+
+  .hero-title {
+    font-size: 30px;
+  }
+
+  .expense-item {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .expense-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 6px;
+  }
+}

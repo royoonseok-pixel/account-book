@@ -1,0 +1,10 @@
+# 환경 변수 파일 (Git 업로드 제외)
+.env
+.env.local
+.env.*.local
+env-config.js
+
+# 빌드 및 기타 파일
+dist/
+node_modules/
+.DS_Store
